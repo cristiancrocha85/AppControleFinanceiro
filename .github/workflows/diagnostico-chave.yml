@@ -1,0 +1,25 @@
+name: Diagnostico chave
+on:
+  push:
+    branches: [diagnostico-chave]
+jobs:
+  procurar:
+    runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        variante: [teste, oficial]
+    steps:
+      - uses: actions/cache/restore@v5
+        with:
+          path: |
+            ~/.buildozer
+            celular/.buildozer
+          key: nao-existe
+          restore-keys: buildozer-${{ matrix.variante }}-
+      - name: Procurar chaves
+        run: |
+          find ~/.buildozer celular/.buildozer ~/.android -name "*.keystore" -o -name "*.jks" 2>/dev/null | while read k; do
+            echo "== $k"
+            keytool -exportcert -keystore "$k" -storepass android -alias androiddebugkey 2>/dev/null | sha256sum | cut -c1-16
+          done
+          echo fim
