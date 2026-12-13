@@ -12,7 +12,7 @@ import re
 from .config import TESTE
 from .versao import __version__
 
-REPOSITORIO = "cristiancrocha85/controle-financeiro-celular"
+REPOSITORIO = "cristiancrocha85/AppControleFinanceiro"
 URL_ULTIMA = f"https://api.github.com/repos/{REPOSITORIO}/releases/latest"
 PAGINA = f"https://github.com/{REPOSITORIO}/releases/latest"
 NOME_APK = "app-controle-financeiro-teste.apk" if TESTE else "app-controle-financeiro-oficial.apk"

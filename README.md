@@ -22,7 +22,7 @@ passe para a Oficial.
 
 ## Gerar os APKs (GitHub)
 
-1. Crie um repositório no GitHub (ex.: `controle-financeiro-celular`) e envie esta pasta.
+1. Crie um repositório no GitHub (este é o `AppControleFinanceiro`) e envie esta pasta.
 2. A cada envio que mexe em `celular/` o GitHub gera os dois APKs sozinho. Para gerar sem
    mudar nada: aba **Actions** → **Gerar APK do celular** → **Run workflow**.
 3. No fim (uns 20–30 min na primeira vez), abra a execução e baixe os artefatos
