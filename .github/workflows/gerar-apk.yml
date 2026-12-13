@@ -57,8 +57,10 @@ jobs:
           path: |
             ~/.buildozer
             celular/.buildozer
-          key: buildozer-${{ matrix.variante }}-${{ hashFiles('celular/buildozer.spec') }}
-          restore-keys: buildozer-${{ matrix.variante }}-
+          # o nome do repositório entra na chave: o cache guarda caminhos da pasta do checkout,
+          # que mudam quando o repositório é renomeado
+          key: buildozer-${{ github.event.repository.name }}-${{ matrix.variante }}-${{ hashFiles('celular/buildozer.spec') }}
+          restore-keys: buildozer-${{ github.event.repository.name }}-${{ matrix.variante }}-
 
       - name: Gerar APK
         working-directory: celular
