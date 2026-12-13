@@ -96,6 +96,22 @@ jobs:
         working-directory: celular/bin
         run: mv *.apk app-controle-financeiro-${{ matrix.variante }}.apk
 
+      # O build de depuração assina com uma chave nova a cada vez (o Android recusa instalar
+      # por cima: "conflito"). Aqui o APK é assinado de novo com a chave fixa do repositório.
+      - name: Assinar com a chave fixa (atualização instala por cima)
+        working-directory: celular/bin
+        run: |
+          BT=$(ls -d "$HOME"/.buildozer/android/platform/android-sdk/build-tools/*/ | sort -V | tail -1)
+          APK=app-controle-financeiro-${{ matrix.variante }}.apk
+          "$BT/apksigner" sign --ks ../../chave/debug.keystore --ks-pass pass:android \
+            --ks-key-alias androiddebugkey --key-pass pass:android --out assinado.apk "$APK"
+          mv assinado.apk "$APK"
+          "$BT/apksigner" verify --print-certs "$APK" | tee certs.txt
+          ESPERADO=$(keytool -exportcert -keystore ../../chave/debug.keystore -storepass android \
+            -alias androiddebugkey 2>/dev/null | sha256sum | cut -d' ' -f1)
+          echo "Chave fixa: $ESPERADO"
+          grep -qi "SHA-256 digest: $ESPERADO" certs.txt || { echo "APK NAO ficou com a chave fixa"; exit 1; }
+
       - uses: actions/upload-artifact@v6
         with:
           name: app-controle-financeiro-${{ matrix.variante }}

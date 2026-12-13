@@ -1,8 +1,11 @@
 # Versão do app do celular. O buildozer.spec lê este número (version.regex),
 # então o APK e o que aparece no app são sempre iguais. Suba a cada mudança.
-__version__ = "1.0.4"
+__version__ = "1.0.5"
 
 NOVIDADES = {
+    "1.0.5": [
+        "Assinatura fixa de verdade: a partir desta versão, as próximas instalam por cima sem conflito",
+    ],
     "1.0.4": [
         "Atualizações agora vêm do repositório AppControleFinanceiro no GitHub (novo nome)",
     ],
